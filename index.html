@@ -6,15 +6,18 @@
     <meta name="theme-color" content="#121A36" />
     <title>Secret Almanac: the world's borders through time</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231C3354' stroke='%23C9A24A' stroke-width='2'/%3E%3Cpath d='M9 12c4 1 5 4 9 3s4 4 6 5' stroke='%23D9CBA3' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <script>
+      // Where Cesium's workers and assets are served from (copied at build time).
+      window.CESIUM_BASE_URL = new URL('./cesium/', document.baseURI).href;
+    </script>
   </head>
   <body>
     <main class="app">
-      <section id="timeline" class="timeline" aria-label="Timeline"></section>
+      <div id="map" class="map" aria-label="Map. Drag to move, pinch or scroll to zoom, two-finger drag to tilt. Hover a region, or press and hold then slide on touch screens, to see its name. Tap a region to select it."></div>
+      <div id="tip" class="tip" hidden></div>
 
-      <div class="stage-wrap">
-        <div id="globe" class="stage" aria-label="Globe. Drag to turn it, pinch or scroll to zoom, tap a region for its name."></div>
-        <div class="shadow" aria-hidden="true"></div>
-      </div>
+      <section id="timeline" aria-label="Timeline"></section>
+      <div id="layers" class="layers"></div>
 
       <aside id="card" class="card" hidden>
         <button class="card-close" aria-label="Close">
@@ -26,7 +29,9 @@
       </aside>
 
       <p id="status" class="status" role="status" hidden></p>
-      <footer id="credit" class="credit"></footer>
+      <footer class="credit">
+        Borders: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (GPL-3.0). Cities and relief: Natural Earth.
+      </footer>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

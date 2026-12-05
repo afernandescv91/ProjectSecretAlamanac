@@ -1,10 +1,26 @@
 # Secret Almanac
 
-A floating globe that redraws the world's borders as you move through time, from 3300 BC to AD 2010. It runs as a web app and as an Android app from one TypeScript codebase.
+A 3D globe that redraws the world's borders as you move through time, from 3300 BC to AD 2010. It runs as a web app and as an Android app from one TypeScript codebase.
 
-- **Globe:** [globe.gl](https://github.com/vasturiano/globe.gl) (Three.js / WebGL). Drag to turn it, pinch or scroll to zoom, and tap a region to see its name and ruler.
-- **Timeline:** a floating bar above the globe. Drag the slider, step from map to map with ‹ ›, or press play. The scale gives more room to recent centuries, where the maps are denser.
+- **Map:** [CesiumJS](https://cesium.com/platform/cesiumjs/). Drag to move, pinch or scroll to zoom, two-finger drag to tilt. Hover a region to highlight it and see its name; on touch screens press and hold, then slide. Tap a region to select it.
+- **Layers:** Relief (bundled, works offline), Satellite (NASA GIBS Blue Marble), and Photorealistic 3D (Google, needs a key). Borders on/off, fill opacity, modern city names.
+- **Timeline:** a framed bar graph hovering over the map, docked top or bottom.
+  - Bars count border maps per period (events come in milestone 2), and the totals line is the area under the bars for the visible range. The pale line is the running total.
+  - Drag the overview window or its handles, pinch or scroll the graph, or double-tap a column to zoom in. Bars re-bucket from millennia down to single days.
+  - Skim with the cursor or a finger to preview borders live, with a bubble showing the date. Click or let go to keep that date.
 - **Android:** [Capacitor](https://capacitorjs.com) wraps the same web build in a native app.
+
+### Map engine
+
+The app only talks to the map through `MapRenderer` (`src/map/MapRenderer.ts`). `CesiumRenderer` is the current engine. Switching to Google 3D Maps is on hold; `src/map/google/README.md` maps each method to its Google equivalent and lists the gaps to check first.
+
+### Photorealistic 3D (optional)
+
+Copy `.env.example` to `.env` and set `VITE_GOOGLE_MAPS_KEY`. Without a key, that option is shown but disabled. The live GitHub Pages build has no key.
+
+### Dates
+
+Dates run from 3300 BC with year, month or day precision (`src/dates.ts`). They use the proleptic Gregorian calendar, so day-level dates before 1582 can differ from sources that use the Julian calendar.
 
 ## Getting started
 
@@ -45,7 +61,7 @@ The script:
 
 The dataset has no map for every year. The globe shows the most recent map at or before the selected year, and the timeline says so. For example, it reads "Showing the 4000 BC map" for 3300 BC.
 
-The land base under the borders is Natural Earth (public domain), via [world-atlas](https://github.com/topojson/world-atlas).
+The relief basemap (bundled with Cesium) and the city names (`public/data/cities.json`, 1,251 places) come from Natural Earth, which is public domain. Satellite imagery is NASA GIBS Blue Marble.
 
 ### Licensing: read before monetizing
 
@@ -59,10 +75,14 @@ The land base under the borders is Natural Earth (public domain), via [world-atl
 
 ```
 src/
-  main.ts          globe setup, loading snapshots, region card
-  timeline.ts      floating timeline (piecewise year scale, play/step)
-  data.ts          BorderSource interface + static-file implementation
-  landTexture.ts   paints the ocean/land/graticule texture
+  main.ts                 wiring: map, timeline, layers, region card
+  dates.ts                BC-capable dates, timeline bins
+  data.ts                 BorderSource interface + static-file implementation
+  map/MapRenderer.ts      engine-neutral map interface
+  map/cesium/             Cesium implementation
+  map/google/README.md    plan for a Google 3D Maps implementation
+  ui/timeline.ts          framed timeline bar graph
+  ui/layers.ts            layers panel
   style.css
 scripts/
   build-borders.mjs  data pipeline
