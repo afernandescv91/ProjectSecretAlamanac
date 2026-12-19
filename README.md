@@ -8,6 +8,10 @@ A 3D globe that redraws the world's borders as you move through time, from 3300 
   - Bars count border maps per period (events come in milestone 2), and the totals line is the area under the bars for the visible range. The pale line is the running total.
   - Drag the overview window or its handles, pinch or scroll the graph, or double-tap a column to zoom in. Bars re-bucket from millennia down to single days.
   - Skim with the cursor or a finger to preview borders live, with a bubble showing the date. Click or let go to keep that date.
+- **Y-DNA:** hovering a region also shows its Y-chromosome haplogroups by main branch (R1b, I2, J2…) in two parts:
+  - **Ancient DNA:** men buried inside the region and dated within the period of the border map on screen.
+  - **Present day:** men sampled in the same area today.
+  - Below 10 men, the app shows counts instead of percentages. Tap a region and choose **Add to comparison** to pin it, then pin the same area in another era (or another region) to compare them side by side. You can turn this off in Layers.
 - **Android:** [Capacitor](https://capacitorjs.com) wraps the same web build in a native app.
 
 ### Map engine
@@ -71,6 +75,30 @@ The relief basemap (bundled with Cesium) and the city names (`public/data/cities
   - **CShapes 2.0:** precise borders for 1886–2019, but licensed CC BY-NC-SA, so non-commercial use only.
 - The author of historical-basemaps describes it as work in progress, and its borders for ancient periods are approximate.
 
+## Y-DNA data
+
+`public/data/ydna.json` is built from the [Allen Ancient DNA Resource](https://reich.hms.harvard.edu/allen-ancient-dna-resource-aadr-downloadable-genotypes-present-day-and-ancient-dna-data) v66.p1 (1240K set), using the copy mirrored by the [Poseidon aadr-archive](https://github.com/poseidon-framework/aadr-archive):
+
+```bash
+node scripts/build-ydna.mjs path/to/AADR_v66_p1_1240K.janno
+```
+
+What the script keeps:
+- Genetically male individuals with a Y call and coordinates.
+- Only samples whose AADR assessment is a pass (`PASS`, `PROVISIONAL_PASS`, `MERGE_PASS`).
+- One row per individual.
+
+The result is 8,193 ancient men and 1,181 present-day men. Calls are rolled up to main branches (the longest match in the script's list).
+
+The AADR maintainers ask users to cite both the Dataverse release (https://doi.org/10.7910/DVN/FFIDCW) and Mallick et al. 2024, *Scientific Data* 11:182. **Check the Dataverse terms before shipping commercially.** I couldn't open that page to confirm them.
+
+Read the numbers with care:
+- Each sample is one paternal line, not a measure of anyone's overall ancestry or ethnicity.
+- About two-thirds of ancient samples are from Europe and Russia.
+- Cemeteries of related men aren't down-weighted.
+- Present-day samples come from reference panels at their sampling location.
+- A sample is matched to a region by its coordinates on that map.
+
 ## Project layout
 
 ```
@@ -83,9 +111,13 @@ src/
   map/google/README.md    plan for a Google 3D Maps implementation
   ui/timeline.ts          framed timeline bar graph
   ui/layers.ts            layers panel
+  ui/compare.ts           comparison tray
+  ui/ydnaView.ts          haplogroup breakdown display
+  ydna/index.ts           sample lookup per region and period
   style.css
 scripts/
-  build-borders.mjs  data pipeline
+  build-borders.mjs  border data pipeline
+  build-ydna.mjs     Y-DNA data pipeline
 public/data/borders/ generated snapshots + manifest.json
 android/             Capacitor Android project
 ```

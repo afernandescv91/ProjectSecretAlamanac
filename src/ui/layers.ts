@@ -7,10 +7,11 @@ export interface LayerSettings {
   borders: boolean;
   opacity: number;
   cities: boolean;
+  ydna: boolean;
 }
 
 const KEY = 'layer-settings';
-const DEFAULTS: LayerSettings = { basemap: 'minimal', borders: true, opacity: 0.8, cities: false };
+const DEFAULTS: LayerSettings = { basemap: 'minimal', borders: true, opacity: 0.8, cities: false, ydna: true };
 
 export function loadSettings(options: BasemapOption[]): LayerSettings {
   let s = { ...DEFAULTS };
@@ -49,6 +50,7 @@ export function mountLayers(
       <fieldset>
         <legend>Labels</legend>
         <label class="lyr-switch"><input type="checkbox" name="cities" ${s.cities ? 'checked' : ''} /><span>Modern city names</span></label>
+        <label class="lyr-switch"><input type="checkbox" name="ydna" ${s.ydna ? 'checked' : ''} /><span>Y-DNA haplogroups on hover</span></label>
       </fieldset>
     </div>`;
 
@@ -73,6 +75,7 @@ export function mountLayers(
     if (t.name === 'basemap') { s.basemap = t.value as BasemapId; save('basemap'); }
     if (t.name === 'borders') { s.borders = t.checked; save('borders'); }
     if (t.name === 'cities') { s.cities = t.checked; save('cities'); }
+    if (t.name === 'ydna') { s.ydna = t.checked; save('ydna'); }
   });
   panel.addEventListener('input', (e) => {
     const t = e.target as HTMLInputElement;

@@ -19,18 +19,23 @@
       <section id="timeline" aria-label="Timeline"></section>
       <div id="layers" class="layers"></div>
 
-      <aside id="card" class="card" hidden>
-        <button class="card-close" aria-label="Close">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-        <h2 class="card-name"></h2>
-        <p class="card-ruler"></p>
-        <p class="card-map"></p>
-      </aside>
+      <div class="side">
+        <aside id="card" class="card" hidden>
+          <button class="card-close" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+          <h2 class="card-name"></h2>
+          <p class="card-ruler"></p>
+          <p class="card-map"></p>
+          <div class="card-hg"></div>
+          <button class="card-pin" hidden>Add to comparison</button>
+        </aside>
+        <section id="compare" class="compare" aria-label="Comparison" hidden></section>
+      </div>
 
       <p id="status" class="status" role="status" hidden></p>
       <footer class="credit">
-        Borders: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (GPL-3.0). Cities and relief: Natural Earth.
+        Borders: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (GPL-3.0). Cities and relief: Natural Earth. Y-DNA: Allen Ancient DNA Resource v66 (Mallick &amp; Reich).
       </footer>
     </main>
     <script type="module" src="/src/main.ts"></script>
